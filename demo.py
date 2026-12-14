@@ -1108,194 +1108,212 @@
 # Day - 11
 # Task - 1
 
-class Processor:
-    def __init__(self,brand,speed):
-        self.brand = brand
-        self.speed = speed
+# class Processor:
+#     def __init__(self,brand,speed):
+#         self.brand = brand
+#         self.speed = speed
     
-    def processor_details(self):
-        print(f"Processor Brand: {self.brand}")
-        print(f"Processor Speed: {self.speed}")
+#     def processor_details(self):
+#         print(f"Processor Brand: {self.brand}")
+#         print(f"Processor Speed: {self.speed}")
 
-class Laptop:
-    def __init__(self,laptop_name,processor_brand,speed):
-        self.laptop_name = laptop_name
-        self.processor = Processor(processor_brand, speed)
+# class Laptop:
+#     def __init__(self,laptop_name,processor_brand,speed):
+#         self.laptop_name = laptop_name
+#         self.processor = Processor(processor_brand, speed)
     
-    def laptop_details(self):
-        print(f"Laptop Name: {self.laptop_name}")
-        # print(f"Processor Name: {self.processor.brand}")
-        # print(f"Speed: {self.processor.speed}")
-        self.processor.processor_details()
+#     def laptop_details(self):
+#         print(f"Laptop Name: {self.laptop_name}")
+#         # print(f"Processor Name: {self.processor.brand}")
+#         # print(f"Speed: {self.processor.speed}")
+#         self.processor.processor_details()
 
-laptop_name = input("Enter the laptop name: ")
-processor_brand = input("Enter processor brand: ")
-speed = input("Enter the speed: ")
-l = Laptop(laptop_name,processor_brand,speed)
-l.laptop_details()
+# laptop_name = input("Enter the laptop name: ")
+# processor_brand = input("Enter processor brand: ")
+# speed = input("Enter the speed: ")
+# l = Laptop(laptop_name,processor_brand,speed)
+# l.laptop_details()
 
-# Task - 2
+# # Task - 2
 
-class Student:
-    def __init__(self,name,roll_number):
-        self.name = name
-        self.roll_number = roll_number
-    def student_details(self):
-        print(f"Student Name: {self.name}")
-        print(f"Student Roll_Number: {self.roll_number}")
+# class Student:
+#     def __init__(self,name,roll_number):
+#         self.name = name
+#         self.roll_number = roll_number
+#     def student_details(self):
+#         print(f"Student Name: {self.name}")
+#         print(f"Student Roll_Number: {self.roll_number}")
     
     
-class College:
-    def __init__(self,student):
-        self.student = student
-    def display(self):
-        self.student.student_details()
+# class College:
+#     def __init__(self,student):
+#         self.student = student
+#     def display(self):
+#         self.student.student_details()
 
-s1 = Student("charan","26075A0502")
-s2 = Student("Teja","26075A0501")
+# s1 = Student("charan","26075A0502")
+# s2 = Student("Teja","26075A0501")
 
-c1 = College(s1)
-c2 = College(s2)
+# c1 = College(s1)
+# c2 = College(s2)
 
-c1.display()
-c2.display()
+# c1.display()
+# c2.display()
 
-s1.student_details()
-s2.student_details()
+# s1.student_details()
+# s2.student_details()
 
-# Task - 3
+# # Task - 3
 
-class LLMModel:
-    def __init__(self, model_name="GPT", version="1.0"):
-        self.model_name = model_name
-        self.version = version
+# class LLMModel:
+#     def __init__(self, model_name="GPT", version="1.0"):
+#         self.model_name = model_name
+#         self.version = version
 
-    def display_model(self):
-        print(f"Model: {self.model_name}")
-        print(f"Version: {self.version}")
+#     def display_model(self):
+#         print(f"Model: {self.model_name}")
+#         print(f"Version: {self.version}")
 
-    def generate_response(self, question, context):
-        if not context:
-            return "No relevant information found in the knowledge database."
+#     def generate_response(self, question, context):
+#         if not context:
+#             return "No relevant information found in the knowledge database."
 
-        formatted_info = " and\n".join(doc[0].lower() + doc[1:] if i > 0 else doc for i, doc in enumerate(context))
-        return f"According to my knowledge database,\n{formatted_info}."
-
-
-class VectorDatabase:
-    def __init__(self):
-        self.__documents = []
-
-    def add_document(self, document):
-        if not isinstance(document, str) or not document.strip():
-            print("Error: Cannot add an empty document.")
-            return False
-
-        clean_doc = document.strip()
-
-        if any(existing.lower() == clean_doc.lower() for existing in self.__documents):
-            print(f"Duplicate ignored: '{clean_doc}'")
-            return False
-
-        self.__documents.append(clean_doc)
-        return True
-
-    def search(self, keyword):
-        if not keyword or not keyword.strip():
-            return []
-
-        query = keyword.strip().lower()
-        return [doc for doc in self.__documents if query in doc.lower()]
-
-    def display_documents(self):
-        print("Available Documents:")
-        if not self.__documents:
-            print("No documents available.")
-            return
-
-        for idx, doc in enumerate(self.__documents, start=1):
-            print(f"{idx}. {doc}")
+#         formatted_info = " and\n".join(doc[0].lower() + doc[1:] if i > 0 else doc for i, doc in enumerate(context))
+#         return f"According to my knowledge database,\n{formatted_info}."
 
 
-class AIAgent:
-    def __init__(self, agent_name, database):
-        self.agent_name = agent_name
-        self.llm = LLMModel("GPT", "1.0")
-        self.database = database
+# class VectorDatabase:
+#     def __init__(self):
+#         self.__documents = []
 
-    def display_agent_info(self):
-        print(f"Agent Name: {self.agent_name}\n")
-        self.llm.display_model()
+#     def add_document(self, document):
+#         if not isinstance(document, str) or not document.strip():
+#             print("Error: Cannot add an empty document.")
+#             return False
 
-    def _extract_keywords(self, question):
-        stop_words = {
-            "what", "is", "are", "was", "were", "the", "a", "an",
-            "in", "on", "of", "for", "to", "how", "does", "do",
-            "can", "you", "tell", "me", "about", "explain", "define"
-        }
-        cleaned = "".join(ch if ch.isalnum() or ch.isspace() else " " for ch in question.lower())
-        keywords = [word for word in cleaned.split() if word not in stop_words]
-        return keywords if keywords else cleaned.split()
+#         clean_doc = document.strip()
 
-    def answer_question(self, question):
-        if not question or not question.strip():
-            print("\nPlease enter a valid question.")
-            return
+#         if any(existing.lower() == clean_doc.lower() for existing in self.__documents):
+#             print(f"Duplicate ignored: '{clean_doc}'")
+#             return False
 
-        print("\nSearching knowledge database...\n")
-        keywords = self._extract_keywords(question)
+#         self.__documents.append(clean_doc)
+#         return True
 
-        matched_docs = []
-        for kw in keywords:
-            results = self.database.search(kw)
-            for doc in results:
-                if doc not in matched_docs:
-                    matched_docs.append(doc)
+#     def search(self, keyword):
+#         if not keyword or not keyword.strip():
+#             return []
 
-        print("Search Results:")
-        if not matched_docs:
-            print("No relevant information found")
-            print("\nAI Response:")
-            print("No relevant information found.")
-            return
+#         query = keyword.strip().lower()
+#         return [doc for doc in self.__documents if query in doc.lower()]
 
-        for idx, doc in enumerate(matched_docs, start=1):
-            print(f"{idx}. {doc}")
+#     def display_documents(self):
+#         print("Available Documents:")
+#         if not self.__documents:
+#             print("No documents available.")
+#             return
 
-        response = self.llm.generate_response(question, matched_docs)
-        print("\nAI Response:")
-        print(response)
+#         for idx, doc in enumerate(self.__documents, start=1):
+#             print(f"{idx}. {doc}")
 
 
-if __name__ == "__main__":
-    print("===== AI ASSISTANT SYSTEM =====\n")
+# class AIAgent:
+#     def __init__(self, agent_name, database):
+#         self.agent_name = agent_name
+#         self.llm = LLMModel("GPT", "1.0")
+#         self.database = database
 
-    vector_db = VectorDatabase()
+#     def display_agent_info(self):
+#         print(f"Agent Name: {self.agent_name}\n")
+#         self.llm.display_model()
 
-    initial_documents = [
-        "Python is a programming language",
-        "Java is an object oriented language",
-        "Machine Learning is a subset of AI",
-        "Deep Learning uses neural networks",
-        "Python supports object oriented programming"
-    ]
+#     def _extract_keywords(self, question):
+#         stop_words = {
+#             "what", "is", "are", "was", "were", "the", "a", "an",
+#             "in", "on", "of", "for", "to", "how", "does", "do",
+#             "can", "you", "tell", "me", "about", "explain", "define"
+#         }
+#         cleaned = "".join(ch if ch.isalnum() or ch.isspace() else " " for ch in question.lower())
+#         keywords = [word for word in cleaned.split() if word not in stop_words]
+#         return keywords if keywords else cleaned.split()
 
-    for doc in initial_documents:
-        vector_db.add_document(doc)
+#     def answer_question(self, question):
+#         if not question or not question.strip():
+#             print("\nPlease enter a valid question.")
+#             return
 
-    agent = AIAgent("MyAI", vector_db)
+#         print("\nSearching knowledge database...\n")
+#         keywords = self._extract_keywords(question)
 
-    agent.display_agent_info()
-    print()
-    vector_db.display_documents()
+#         matched_docs = []
+#         for kw in keywords:
+#             results = self.database.search(kw)
+#             for doc in results:
+#                 if doc not in matched_docs:
+#                     matched_docs.append(doc)
 
-    while True:
-        user_question = input("\nEnter your question (or type 'exit' to quit): ")
-        if user_question.strip().lower() == "exit":
-            break
-        if not user_question.strip():
-            print("Please enter a question.")
-            continue
+#         print("Search Results:")
+#         if not matched_docs:
+#             print("No relevant information found")
+#             print("\nAI Response:")
+#             print("No relevant information found.")
+#             return
 
-        agent.answer_question(user_question)
-        print("\n===== END =====")
+#         for idx, doc in enumerate(matched_docs, start=1):
+#             print(f"{idx}. {doc}")
+
+#         response = self.llm.generate_response(question, matched_docs)
+#         print("\nAI Response:")
+#         print(response)
+
+
+# if __name__ == "__main__":
+#     print("===== AI ASSISTANT SYSTEM =====\n")
+
+#     vector_db = VectorDatabase()
+
+#     initial_documents = [
+#         "Python is a programming language",
+#         "Java is an object oriented language",
+#         "Machine Learning is a subset of AI",
+#         "Deep Learning uses neural networks",
+#         "Python supports object oriented programming"
+#     ]
+
+#     for doc in initial_documents:
+#         vector_db.add_document(doc)
+
+#     agent = AIAgent("MyAI", vector_db)
+
+#     agent.display_agent_info()
+#     print()
+#     vector_db.display_documents()
+
+#     while True:
+#         user_question = input("\nEnter your question (or type 'exit' to quit): ")
+#         if user_question.strip().lower() == "exit":
+#             break
+#         if not user_question.strip():
+#             print("Please enter a question.")
+#             continue
+
+#         agent.answer_question(user_question)
+#         print("\n===== END =====")
+
+
+# Day - 12
+
+import random
+print(random.randint(1,100))
+
+import datetime
+print(datetime.date.today())
+
+import json
+student = {
+    "name" : "charan",
+    "branch" : "CSE",
+    "year" : 2
+}
+data = json.dumps(student)
+print(data)
