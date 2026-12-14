@@ -1,0 +1,9 @@
+lst = list(map(int,input("Enter the data:").split()))     # taking the data to the list until we stop and there is termination until we enter 
+print(lst)
+print(type(lst))
+sum=0
+print(type(sum))
+for i in lst:
+    sum+=i
+
+print(sum)

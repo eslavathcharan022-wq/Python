@@ -1,0 +1,4 @@
+n = int(input("Enter the number: "))
+
+for i in range(1,n+1):
+    print(i ** 3,end=" ")      # (**) is a exponential operator which performs the power operation

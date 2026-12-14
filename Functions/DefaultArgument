@@ -1,0 +1,11 @@
+def printDetails(pin,name="NA",clg):
+    print("Pin is:",pin)
+    print("Name is:",name)
+    print("College is:",clg)
+
+
+printDetails(22,"charan","GPT Masab Tank")
+print()
+printDetails(126,"Teja")
+print()
+printDetails(5)

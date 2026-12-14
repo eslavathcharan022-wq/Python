@@ -1,0 +1,8 @@
+n = int(input("Enter the number:"))
+print("Reverse of the number is: ")
+rem = 0
+while n >= 10:
+    rem = n%10
+    print(rem,end="")
+    n=n//10
+print(n,end="")    

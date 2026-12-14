@@ -1,0 +1,14 @@
+def outer(a,b):
+    diff = a-b
+
+    def inner(a,b):
+        return a+b
+    
+    add = inner(a,b)
+    return add,diff
+
+
+n1 = int(input("Enter the value of n1:"))
+n2 = int(input("Enter the value of n2:"))
+
+print("Values of addition and subtraction are:",outer(n1,n2))

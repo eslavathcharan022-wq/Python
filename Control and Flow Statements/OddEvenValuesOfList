@@ -1,0 +1,20 @@
+n = int(input("Enter the no.of elements:"))
+lst = []                # empty list
+
+for i in range(n):
+    value = input()            # taking the input as string
+    value = int(value)         # converting the string to integer
+    lst.append(value)          # adding the value to the list
+print(lst)    
+
+print("values in odd indexes: ")
+odd = lst[1::2]                         # sorting the list into odd according to the index value
+for i in odd:
+    print(i,end=" ")                    # printing the odd list
+
+print("\nvalues in even indexes: ")
+even = lst[0::2]                        # sorting the list into even according to the index value
+for i in even:
+    print(i,end=" ")                    # printing the even list
+
+    

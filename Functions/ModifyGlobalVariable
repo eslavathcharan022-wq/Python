@@ -1,0 +1,13 @@
+number = 10
+
+def modify():
+    global number
+    number = 20
+
+    print("Inside of the funtion:",number)
+
+    return number
+
+print("Before modifying the global value:",number)
+
+print("After modifying the global value:",modify())

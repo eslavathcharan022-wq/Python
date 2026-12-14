@@ -1,0 +1,10 @@
+def details(pin,name,clg):
+    print("pin is:",pin)
+    print("name is:",name)
+    print("clg is:",clg)
+
+print("calling through positional argument function:\n")
+details(22,"charan","GPT masab tank")
+print()
+print("calling through keyword argument function:\n")
+details(name="karthik",clg="GPT masab tank",pin = 24)    

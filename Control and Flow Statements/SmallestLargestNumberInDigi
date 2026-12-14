@@ -1,0 +1,26 @@
+# Method 1
+
+# n = input("Enter the number: ")
+# digits = [int(x) for x in n]         list comprehension, it converts the string into integer and make it is as list
+# small = min(digits)
+# large = max(digits) 
+# print("smallest digit is: ",small)
+# print("largest digit is: ",large)
+
+
+# Method 2
+n = int(input("Enter the number: "))
+small=9
+large=0
+
+while n>0:
+    rem = n%10
+    if rem > large:
+        large = rem
+    if rem < small:
+        small = rem    
+    n = n//10    
+
+print("smallest digit is: ",small)
+print("largest digit is: ",large)       
+

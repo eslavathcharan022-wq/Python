@@ -1,0 +1,5 @@
+charan,90.0
+teja,80.0
+krishna,70.0
+dinesh,50.0
+sai,30.0

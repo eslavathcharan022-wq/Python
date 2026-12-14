@@ -1,0 +1,16 @@
+def oldFunction(a,b):
+    return a+b
+
+
+n1 = int(input("Enter the n1:"))
+n2 = int(input("Enter the n2:"))
+
+print("calling through original name:")
+print("Sum is:",oldFunction(n1,n2))
+
+newFunction = oldFunction                      # assigning the new name to the old function name
+
+print("calling through new function")
+print("Sum is:",newFunction(n1,n2))
+
+print("Sum is:",oldFunction(n1,n2))           # we can call with the old function name also

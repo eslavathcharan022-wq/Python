@@ -1,0 +1,7 @@
+n = input("Enter the number")
+n = int(n,10)
+count = 1
+while n>9:
+    n = n//10                # two / is used to avoid the decimal value
+    count+=1
+print("count of the digit is:",count)

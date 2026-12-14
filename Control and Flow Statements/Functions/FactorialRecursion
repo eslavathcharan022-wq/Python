@@ -1,0 +1,8 @@
+def factorial(n):
+    if n<=1:
+        return 1
+    else:
+        return n*factorial(n)
+    
+n= int(input("enter the number:"))
+print("factorial of the number ",n," is ",factorial(n))    

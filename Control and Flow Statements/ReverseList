@@ -1,0 +1,17 @@
+# lst = list(map(int,input("Enter the data of the list:").split()))
+# print(lst)          
+#The above code for list to take the data in another way
+n = int(input("Enter the no.of elements:"))
+lst = []                #empty list
+
+
+for i in range(n):
+    value = input()      #Taking the input and it returns in str type
+    value = int(value,10)   # converting the string to int as the base is 10
+    lst.append(value)      # adding the value to the list
+
+
+print(lst)   
+print("Reverse of the list:")
+
+print(lst[::-1])  #code for reversing the list

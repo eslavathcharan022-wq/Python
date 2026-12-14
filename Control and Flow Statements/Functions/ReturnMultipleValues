@@ -1,0 +1,14 @@
+def arith(n1,n2):
+    sum = n1+n2
+    diff = n1-n2
+    mul = n1*n2
+    if n1>n2 :
+        div = n1//n2
+    else:
+        div = 0
+
+    return sum,diff,mul,div     # python can return multiple values
+
+n1 = int(input("Enter the value of n1:"))
+n2 = int(input("Enter the value of n2:"))
+print("arithmetic operations are:\n",arith(n1,n2))

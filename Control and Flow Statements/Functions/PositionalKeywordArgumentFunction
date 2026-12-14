@@ -1,0 +1,10 @@
+def details(pin,name,clg):
+    print("pin is:",pin)
+    print("name is:",name)
+    print("clg is:",clg)
+
+print("calling through positional argument function:\n")
+details(22,"charan","GPT masab tank")                             # it should pass the values as the variables present in the method
+print()
+print("calling through keyword argument function:\n")
+details(name="karthik",clg="GPT masab tank",pin = 24)             #can pass as the user wish with the keyword as the variable name in the method
